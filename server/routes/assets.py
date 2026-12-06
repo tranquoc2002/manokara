@@ -21,6 +21,8 @@ def build_routes(runtime):
         if not file or not safe_asset(file):
             raise HTTPException(404, "Not found.")
         media = "text/plain; charset=utf-8" if path.startswith("/sources/") and file.suffix in (".txt", ".md", ".tsx", ".mts") else None
+        if file.suffix == ".webp":
+            media = "image/webp"  # not in every platform's mimetypes table; nosniff needs it exact
         return FileResponse(file, media_type=media)
 
     return [

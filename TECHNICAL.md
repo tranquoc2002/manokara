@@ -9,6 +9,7 @@ Hướng dẫn cài đặt, kiến trúc, OBS và các chức năng chi tiết. 
 - [Backend](#backend-boundaries)
 - [Nguồn tìm lời](#finding-timed-lyrics)
 - [Overlay Studio](#playlist-appearance-and-overlay-editor)
+- [Manokara Motion](#manokara-motion)
 - [Classic karaoke](#classic-karaoke)
 - [Đồng bộ OBS và audio reaction](#obs-timing-and-folia-audio-reaction)
 
@@ -199,7 +200,7 @@ The controller has a spacious **Song editor** dialog, a setlist, live lyrics wit
 
 ## Playlist appearance and overlay editor
 
-Use the main **Karaoke / Overlay** tabs to switch between singing and overlay design. Playback continues while you work on the layout. Playlist includes six original Manokara presets: **Glass, Paper, Minimal, Card, Vinyl and Signal**. These are Manokara designs; no Singing Stream Savior theme files are bundled.
+Use the main **Karaoke / Overlay** tabs to switch between singing and overlay design. Playback continues while you work on the layout. Playlist includes fifteen original Manokara presets: **Glass, Paper, Minimal, Card, Vinyl, Signal, Carousel, Poster, Tanzaku, Sticker, Ticket, Film, Night glass, Pastel and Line**. These are Manokara designs; no Singing Stream Savior or MOCHA Console theme files are bundled.
 
 | Preset | Layout |
 | --- | --- |
@@ -209,14 +210,25 @@ Use the main **Karaoke / Overlay** tabs to switch between singing and overlay de
 | Card | Large cover artwork with the queue beside it. |
 | Vinyl | Horizontal turntable with a rotating record, centre label and tonearm. |
 | Signal | Compact bottom strip with cover icon, progress rail and next song. |
+| Carousel | Glass now-playing card beside a horizontal queue rail that slides to keep the current song centred. |
+| Poster | Oversized uppercase headline with an accent offset shadow and a bold numbered list. |
+| Tanzaku | Vertical Japanese paper strips: the current song is set vertically and the queue is a rail of strips. |
+| Sticker | Die-cut cards with white outlines, playful tilts, highlighter rows and heart particles. |
+| Ticket | Perforated ticket stubs with side notches, an ADMIT ONE stub and mono numbering. |
+| Film | Sprocket-hole frames; the queue scrolls sideways like a film strip. |
+| Night glass | Deep frosted glass, gradient title, round cover and starlight particles. |
+| Pastel | Soft rounded cards, pill-shaped rows and a floating colour blob. |
+| Line | Transparent panels drawn with thin white strokes for busy game or camera scenes. |
 
 Preset thumbnails use the actual overlay renderer. Select a preset to apply its new layout; **Undo** restores your previous edits. The editor keeps the saved positions until you choose another preset. List text scales down when needed to fit the block, with a minimum of 12 px; enlarge the block if you want to show many songs at a larger size. Record rotation follows play/pause and is disabled when reduced motion is enabled.
+
+**Song change animation** (Fade, Slide up, Flip, Pop, Blur focus or none) plays only when the current or next song actually changes, never on the first paint or a layout edit, and fires a short sparkle burst (confetti for Sticker, Poster or the Confetti layer). **Particles** draws one of eleven canvas layers (starlight, gold dust, snow, bubbles, rain, petals, fireflies, embers, notes, confetti, hearts) behind the whole playlist frame, with **Particle density** from 0 to 300 %. **Status label** shows a small pill in Now Singing (Now singing / Chatting / Next song soon / Paused) in English, Vietnamese or Japanese. All three are saved with the layout, validated by the relay schema, and switched off for reduced-motion viewers; preset thumbnails render without particles or transitions.
 
 Use **View larger** to inspect or arrange an overlay in a larger preview with the same output aspect ratio. **Close preview** or Escape returns to the editor.
 
 Choose **Layout mode → One unified panel** (**Bố cục playlist → Gom thành một bảng**) to stack Now Singing, Song List and Next On in one aligned panel. Move or resize the single outline to adjust all three together. Select each section in the sidebar to change its heading, typography or visibility. **Separate blocks** restores independent positioning. Changing presets keeps your chosen layout mode and unified panel position.
 
-Enable **Auto-scroll song list** (**Tự cuộn danh sách lên/xuống**) to show the entire received list, moving down then back up with a pause at each end. Adjust speed and pause time in the editor. Headings and the current/next song stay fixed; short lists stay still. This works in the preview and Playlist OBS Browser Source for all six presets. The static list limit applies when scrolling is off. Reduced-motion settings disable scrolling and use the static list instead. Scrolling uses a continuous transform animation rather than rebuilding the list with every playback update.
+Enable **Auto-scroll song list** (**Tự cuộn danh sách lên/xuống**) to show the entire received list, moving down then back up with a pause at each end. Adjust speed and pause time in the editor. Headings and the current/next song stay fixed; short lists stay still. This works in the preview and Playlist OBS Browser Source for every vertical-list preset; the rail presets (Carousel, Tanzaku, Film) slide sideways to the current song instead. The static list limit applies when scrolling is off. Reduced-motion settings disable scrolling and use the static list instead. Scrolling uses a continuous transform animation rather than rebuilding the list with every playback update.
 
 **Keep aspect ratio** links Width and Height for the selected lyric or playlist block, including all four corners and four edges. It preserves that block's current proportions and limits resizing to the output frame. Turn it off to edit the two dimensions independently. The preference is saved in this browser.
 
@@ -271,6 +283,16 @@ Romaji conversion runs in a local Web Worker before playback; the browser downlo
 Romaji-only mode feeds the converted text to every existing visualizer. Dual mode uses the original lyric motion plus a smaller synchronized Romaji caption in both the popup and OBS Browser Source, with alternating caption zones for Keep centre free. This adds a readable caption rather than duplicating each effect. Folia uses Enhanced LRC word timestamps when supplied; ordinary LRC only has line timing, so intermediate word timing is approximate. Converting text spans separated by word tags can lose Japanese context, so review those readings carefully.
 
 The prebuilt assets ship under `outputs/romaji-assets/`; production still only needs the Python server. To rebuild them, use Node.js with `npm ci --ignore-scripts` followed by `npm run build:romaji`. Dependencies are pinned in `package-lock.json`; license/IPADIC notices ship in `outputs/romaji-assets/NOTICES.txt`.
+
+## Manokara Motion
+
+Under **Visual style** every effect also appears as a small animated thumbnail, filtered by family (Motion, Folia, Classic, Text). Click a tile to apply it; the dropdown above stays in sync for keyboard users. Each thumbnail is a real capture of that renderer (`outputs/effect-thumbs/<effect>.webp`, 320×180, about 2 KB each) taken with the same English word-timed sample line at the same moment; Folia and JIZURA are captured from their actual visualizers. Recapture them when an effect's look changes, keeping one file per effect id (`node --test tests/test_motion.cjs` fails if one is missing). The server serves them as `image/webp` from an explicit manifest entry.
+
+Choose **Karaoke → OBS output → Visual style → Manokara Motion · word-timed scenes** for thirteen original scenes: Starlit KTV, Gold dust stage, Snow wave, Bubble wave, Rain sparkle, Vertical ballad, Flow (streaming-app style scrolling column), Firefly night, Ember stage, Sakura breeze, Word pop beat, Kinetic shuffle and Neon pulse. Each scene combines a layout (single line with optional context lines, two-row KTV, vertical writing or Flow), a line entrance/exit, a word highlight (sweep, glow, bounce, lift, pulse or fire) and an optional particle layer. **Particles**, **Particle density** and **Line entrance** override the scene's defaults and are saved with per-song animation settings.
+
+Animation is a pure function of the shared playback clock, so pause, seek and Live sync never restart or desynchronise it, and every line uses a seeded random generator so scatter effects look the same in the preview and in OBS. Enhanced LRC/YRC/QRC/TTML word timings drive the highlight; ordinary LRC spreads the line across its interval. Keep centre free, transparency, colour palette and audio reaction are supported; reduced-motion viewers get no particles.
+
+The renderer lives in `src/renderers/motion.js`, `motion-themes.js` and `motion-particles.js` and is bundled by `npm run build:motion` (also part of `npm run build:react`) into `outputs/manokara-motion.js` with `outputs/manokara-motion.css`. Line entrances use the preset catalog and stagger/easing helpers of [@vysmo/text](https://github.com/vysmodev/vysmo) (MIT, license in `outputs/VYSMO-LICENSE.txt`, served at `/sources/VYSMO-LICENSE.txt`), evaluated headlessly by Manokara's own timeline code. Layouts, highlights, particles and themes are original Manokara code; MOCHA Console's public style gallery was used only as inspiration and none of its code or assets is included. Apple-Music-like Lyrics (AMLL) is AGPL-3.0 and is not bundled; the Flow layout is an independent implementation. `node --test tests/test_motion.cjs` checks that every preset exists and that client, server and OBS page agree on effect and particle names.
 
 ## Classic karaoke
 

@@ -1,18 +1,22 @@
 import { isRecord } from './song.mjs';
 
-export const LYRIC_STYLE_FIELDS = Object.freeze(['lfont', 'lfc', 'lsz', 'lcol', 'lfx', 'lshape', 'lbgmode', 'ltheme', 'lclassiccolor']);
+export const LYRIC_STYLE_FIELDS = Object.freeze(['lfont', 'lfc', 'lsz', 'lcol', 'lfx', 'lshape', 'lbgmode', 'ltheme', 'lclassiccolor', 'lmpart', 'lmenter', 'lmdens']);
+export const MOTION_EFFECTS = Object.freeze(['motion-starlit', 'motion-golddust', 'motion-snowwave', 'motion-bubblewave', 'motion-rainspark',
+  'motion-vertical', 'motion-flow', 'motion-fireflies', 'motion-embers', 'motion-sakura', 'motion-pop', 'motion-kinetic', 'motion-neon']);
+export const MOTION_PARTICLES = Object.freeze(['auto', 'none', 'starlight', 'golddust', 'snow', 'bubbles', 'rain', 'petals', 'fireflies', 'embers', 'notes', 'confetti', 'hearts']);
 export const LYRIC_EFFECTS = Object.freeze([
   'jizura', 'karaoke-classic', 'folia-classic', 'folia-cadenza', 'folia-partita', 'folia-fume',
   'folia-tilt', 'folia-claddagh', 'folia-monet', 'folia-diorama', 'folia-pendolo', 'folia-sonnet',
-  'folia-tempera', 'folia-lumiere', 'tempera', 'sonnet', 'lumiere', 'hanabi', 'clean', 'word-pop', 'neon', 'glitch'
+  'folia-tempera', 'folia-lumiere', 'tempera', 'sonnet', 'lumiere', 'hanabi', 'clean', 'word-pop', 'neon', 'glitch', ...MOTION_EFFECTS
 ]);
 const choices = {
   lfx: LYRIC_EFFECTS, lshape: ['auto', 'wide', 'tall'], lbgmode: ['transparent', 'green'],
-  ltheme: ['effect', 'white', 'cyan', 'rose', 'amber', 'violet', 'mint']
+  ltheme: ['effect', 'white', 'cyan', 'rose', 'amber', 'violet', 'mint'], lmpart: MOTION_PARTICLES
 };
 export const DEFAULT_LYRIC_STYLE = Object.freeze({
   version: 1, lfont: '0', lfc: '', lsz: '64', lcol: '#ffffff', lfx: 'jizura', lshape: 'auto',
-  lbgmode: 'transparent', ltheme: 'effect', lclassiccolor: '#2563eb', lbold: true, centerFree: false, themeSeed: 0
+  lbgmode: 'transparent', ltheme: 'effect', lclassiccolor: '#2563eb', lmpart: 'auto', lmenter: 'auto', lmdens: '100',
+  lbold: true, centerFree: false, themeSeed: 0
 });
 
 /** @returns {import('./contracts.mjs').LyricAppearance|null} */
@@ -29,6 +33,11 @@ export function normalizeLyricStyle(value, base = DEFAULT_LYRIC_STYLE, { fontCou
       if (/^\d+$/.test(String(candidate)) && Number(candidate) < fontCount) style[key] = String(Number(candidate));
     } else if (key === 'lcol' || key === 'lclassiccolor') {
       if (/^#[a-f0-9]{6}$/i.test(candidate)) style[key] = candidate;
+    } else if (key === 'lmenter') {
+      if (/^(auto|enter\/[a-z0-9-]{1,40})$/.test(String(candidate))) style[key] = String(candidate);
+    } else if (key === 'lmdens') {
+      const numeric = Number(candidate);
+      if (Number.isFinite(numeric)) style[key] = String(Math.round(Math.max(0, Math.min(300, numeric))));
     } else if (key === 'lsz') {
       const numeric = Number(candidate);
       if (Number.isFinite(numeric)) style[key] = String(Math.max(24, Math.min(160, numeric)));

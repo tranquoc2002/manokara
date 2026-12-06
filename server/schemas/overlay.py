@@ -4,6 +4,12 @@ import re
 
 from starlette.exceptions import HTTPException
 
+PLAYLIST_THEMES = ("glass", "paper", "minimal", "card", "vinyl", "signal", "carousel", "poster", "tanzaku",
+                   "sticker", "ticket", "film", "nightglass", "pastel", "line")
+TRANSITIONS = ("none", "fade", "slide", "flip", "pop", "blur")
+PLAYLIST_PARTICLES = ("none", "starlight", "golddust", "snow", "bubbles", "rain", "petals", "fireflies", "embers",
+                      "notes", "confetti", "hearts")
+
 
 def invalid():
     raise HTTPException(400, "Invalid overlay or playlist data.")
@@ -62,7 +68,7 @@ def overlay_config(raw):
         boolean(value["lyricCompact"]["autoFit"])
     p = value["playlist"]
     required = set("theme foreground accent background opacity radius font limit listMode numbering progress hideIdle blocks".split())
-    optional = {"layout", "group", "autoScroll", "scrollSpeed", "scrollPause"}
+    optional = {"layout", "group", "autoScroll", "scrollSpeed", "scrollPause", "transition", "particles", "particleDensity", "statusLabels"}
     if not isinstance(p, dict) or not required <= set(p) or set(p) - required - optional:
         invalid()
     if "layout" in p and p["layout"] not in ("separate", "unified"):
@@ -75,7 +81,15 @@ def overlay_config(raw):
         number(p["scrollSpeed"], 8, 80)
     if "scrollPause" in p:
         number(p["scrollPause"], 0, 10)
-    if p["theme"] not in ("glass", "paper", "minimal", "card", "vinyl", "signal") or p["font"] not in ("system", "geist", "serif", "mono") or p["listMode"] not in ("all", "upcoming", "history"):
+    if "transition" in p and p["transition"] not in TRANSITIONS:
+        invalid()
+    if "particles" in p and p["particles"] not in PLAYLIST_PARTICLES:
+        invalid()
+    if "particleDensity" in p:
+        number(p["particleDensity"], 0, 300)
+    if "statusLabels" in p and p["statusLabels"] not in ("off", "en", "vi", "ja"):
+        invalid()
+    if p["theme"] not in PLAYLIST_THEMES or p["font"] not in ("system", "geist", "serif", "mono") or p["listMode"] not in ("all", "upcoming", "history"):
         invalid()
     for name in ("foreground", "accent", "background"):
         if not isinstance(p[name], str) or not re.fullmatch(r"#[a-fA-F0-9]{6}", p[name]):

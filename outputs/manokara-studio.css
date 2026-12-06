@@ -152,3 +152,12 @@
   .studio-blocks{grid-template-columns:1fr}
   .studio-accordion>summary>small{max-width:48%}
 }
+.preset-art.carousel{background:linear-gradient(160deg,#1e3a5f,#0f172a)}
+.preset-art.poster{background:#1a1a1a}
+.preset-art.tanzaku{background:#d8cdb4}
+.preset-art.sticker{background:linear-gradient(150deg,#fbcfe8,#f9a8d4)}
+.preset-art.ticket{background:#cdbfa3}
+.preset-art.film{background:#262626}
+.preset-art.nightglass{background:radial-gradient(ellipse at top right,#4c1d9566,transparent 70%),#0b1026}
+.preset-art.pastel{background:linear-gradient(150deg,#ede9fe,#fce7f3)}
+.preset-art.line{background:repeating-conic-gradient(#293a33 0% 25%,#22332d 0% 50%) 0/16px 16px}

@@ -58,7 +58,7 @@ export function scaleLayout(layout, width, height) {
 /** Presets preserve group arrangement and scrolling preferences; reset restores geometry. */
 export function presetLayout(layout, theme, reset = false) {
   const next = clone(layout), preset = scaleLayout(defaults(theme), next.width, next.height).playlist;
-  for (const key of ['layout', 'autoScroll', 'scrollSpeed', 'scrollPause']) preset[key] = next.playlist[key];
+  for (const key of ['layout', 'autoScroll', 'scrollSpeed', 'scrollPause', 'statusLabels']) preset[key] = next.playlist[key];
   if (!reset) preset.group = clone(next.playlist.group);
   if (preset.layout === 'unified') preset.blocks.list.visible = true;
   next.playlist = preset;

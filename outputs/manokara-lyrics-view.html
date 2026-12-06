@@ -6,6 +6,7 @@
 <title>Manokara OBS Lyrics</title>
 <link rel="icon" href="./manokara.ico">
 <link rel="stylesheet" href="./manokara-effects.css?v=2">
+<link rel="stylesheet" href="./manokara-motion.css?v=1">
 <style>
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;overflow:hidden;background:transparent;color-scheme:light}
@@ -29,6 +30,7 @@ body[data-jizura="on"] #out{display:none}
 #foliaFrame{position:fixed;inset:0;z-index:3;width:100vw;height:100vh;border:0;display:none;background:transparent}
 body[data-folia="on"] #out,body[data-folia="on"] #jizuraCanvas{display:none!important}
 body[data-folia="on"] #foliaFrame{display:block}
+body[data-motion="on"] #out,body[data-motion="on"] #jizuraCanvas{display:none!important}
 #romajiCaption{position:fixed;z-index:30;left:6vw;bottom:5vh;width:88vw;max-width:88vw;pointer-events:none;text-align:center;overflow-wrap:anywhere;line-height:1.3;font-weight:600;text-shadow:0 1px 4px #000,0 0 8px #000}
 #romajiCaption[hidden]{display:none!important}
 body[data-center-free="on"][data-center-shape="wide"] #romajiCaption{width:32vw;max-width:32vw;bottom:6vh;left:2vw}
@@ -42,6 +44,7 @@ body[data-center-free="on"][data-center-shape="tall"] #romajiCaption[data-zone="
 <script src="./manokara-overlay.js"></script>
 <script src="./manokara-relay.js"></script>
 <script src="./manokara-effects.js?v=2"></script>
+<script src="./manokara-motion.js?v=1"></script>
 <script src="./manokara-jizura.js?v=full"></script>
 <script src="./manokara-jizura-adapter.js?v=random-style-1"></script>
 <script>
@@ -49,6 +52,7 @@ const $=s=>document.querySelector(s);
 const jizuraCanvas=$('#jizuraCanvas');
 const foliaFrame=$('#foliaFrame');
 const classicKaraoke=ManokaraLyricFX.createClassic(document.body);
+const motionLyrics=window.ManokaraMotion?.create(document.body);
 const themes={white:{color:'#FFFFFF',filter:'grayscale(1) brightness(1.12)'},cyan:{color:'#67E8F9',filter:'sepia(1) saturate(3.4) hue-rotate(145deg)'},rose:{color:'#FDA4AF',filter:'sepia(1) saturate(3.2) hue-rotate(320deg)'},amber:{color:'#FCD34D',filter:'sepia(1) saturate(3.8) hue-rotate(350deg)'},violet:{color:'#C4B5FD',filter:'sepia(1) saturate(4) hue-rotate(230deg)'},mint:{color:'#6EE7B7',filter:'sepia(1) saturate(3.2) hue-rotate(105deg)'}};
 const relayRoom=new URL(location.href).searchParams.get('room')||'';
 const relayViewToken=new URLSearchParams(location.hash.slice(1)).get('view')||'';
@@ -147,12 +151,19 @@ function render(){
  const classicMode=effect==='karaoke-classic'&&!s.counting&&!s.mc&&!!s.title&&!!s.lrc;
  body.dataset.karaoke=classicMode?'on':'off';
  if(classicMode){
-  body.dataset.folia='off';body.dataset.jizura='off';jizuraCanvas.style.display='none';
+  body.dataset.folia='off';body.dataset.jizura='off';jizuraCanvas.style.display='none';motionLyrics?.hide();body.dataset.motion='off';
   const highlight=themes[s.colorTheme]?.color||(/^#[\da-f]{6}$/i.test(s.foreground||'')?s.foreground:'#2563eb');
   const index=classicKaraoke.draw(s,lines,clock.time(),shape,highlight);
   syncRomajiCaption(s,{...ls,index},shape,zoneFor(index,shape));return;
  }
  classicKaraoke.hide();syncRomajiCaption(s,ls,shape,activeZone);
+ if(effect.startsWith('motion-')&&motionLyrics){
+  body.dataset.motion='on';body.dataset.folia='off';body.dataset.jizura='off';jizuraCanvas.style.display='none';
+  const audio=s.playing&&!s.paused&&clock.age()<1000?Math.max(0,Math.min(1,Number(s.audioPower)||0)):0;
+  motionLyrics.draw(s,clock.time(),{shape,centerFree:centerOn,zone:activeZone,accent:themes[s.colorTheme]?.color||null,audio,countdown:clock.countdown()});
+  return;
+ }
+ motionLyrics?.hide();body.dataset.motion='off';
  if(effect.startsWith('folia-')&&foliaFrame.dataset.mode!==effect){foliaFrame.dataset.mode=effect;foliaFrame.src='./manokara-folia.html?mode='+encodeURIComponent(effect)+(relayRoom?'&room='+encodeURIComponent(relayRoom):'')+(relayViewToken?'#view='+encodeURIComponent(relayViewToken):'');foliaLayoutKey=''}
  const foliaMode=effect.startsWith('folia-')&&!s.counting&&!s.mc&&!!s.title&&!!s.lrc;
  if(foliaMode){
@@ -180,7 +191,7 @@ function render(){
  if(textKey!==lastTextKey){currentNode.textContent=shown;window.ManokaraLyricFX.play(currentNode,shown,effect);lastTextKey=textKey}
 }
 function clearOutput(message=''){
- classicKaraoke.hide();document.body.dataset.karaoke='off';document.body.dataset.compact='off';
+ classicKaraoke.hide();motionLyrics?.hide();document.body.dataset.motion='off';document.body.dataset.karaoke='off';document.body.dataset.compact='off';
  state=null;lastTextKey='';sceneKey='';foliaLayoutKey='';captionKey='';$('#romajiCaption').hidden=true;$('#romajiCaption').textContent='';document.body.dataset.centerFree='off';$('#current').className='';$('#current').textContent=message;
  $('#previous').textContent='';$('#count').textContent='';document.body.dataset.folia='off';document.body.dataset.jizura='off';jizuraCanvas.style.display='none';
  for(const fn of subscribers)fn({ready:false});
