@@ -21,7 +21,16 @@ const ManokaraStudio = (() => {
     minimal: 'Let the type speak',
     card: 'Artwork in the spotlight',
     vinyl: 'At the turntable',
-    signal: 'A compact lower third'
+    signal: 'A compact lower third',
+    carousel: 'A sliding card rail',
+    poster: 'Big headline poster',
+    tanzaku: 'Vertical paper strips',
+    sticker: 'Playful die-cut stickers',
+    ticket: 'A ticket stub setlist',
+    film: 'Film strip frames',
+    nightglass: 'Frosted night glass',
+    pastel: 'Soft pastel cards',
+    line: 'Thin white lines'
   };
   const vi = {
     'Overlay editor': 'Chỉnh overlay',
@@ -40,6 +49,48 @@ const ManokaraStudio = (() => {
     'Artwork in the spotlight': 'Ảnh bìa làm điểm nhấn',
     'At the turntable': 'Một góc bàn đĩa',
     'A compact lower third': 'Thanh nhạc ở đáy khung',
+    'Carousel': 'Băng chuyền',
+    'Poster': 'Poster chữ lớn',
+    'Tanzaku': 'Thẻ giấy dọc',
+    'Sticker': 'Nhãn dán',
+    'Ticket': 'Vé',
+    'Film': 'Cuộn phim',
+    'Nightglass': 'Kính đêm',
+    'Pastel': 'Pastel',
+    'Line': 'Nét trắng',
+    'A sliding card rail': 'Dải thẻ trượt ngang',
+    'Big headline poster': 'Tên bài cỡ lớn như poster',
+    'Vertical paper strips': 'Thẻ giấy chữ dọc',
+    'Playful die-cut stickers': 'Nhãn dán vui nhộn',
+    'A ticket stub setlist': 'Setlist dạng cuống vé',
+    'Film strip frames': 'Khung cuộn phim',
+    'Frosted night glass': 'Kính mờ ban đêm',
+    'Soft pastel cards': 'Thẻ màu pastel dịu',
+    'Thin white lines': 'Viền trắng mảnh',
+    'Song change animation': 'Hiệu ứng khi đổi bài',
+    'No animation': 'Không hiệu ứng',
+    'Fade': 'Mờ dần',
+    'Slide up': 'Trượt lên',
+    'Flip': 'Lật',
+    'Pop': 'Bật nảy',
+    'Blur focus': 'Lấy nét',
+    'Status label': 'Nhãn trạng thái',
+    'Hidden': 'Ẩn',
+    'Particles': 'Hiệu ứng hạt',
+    'Particle density (%)': 'Mật độ hạt (%)',
+    'None': 'Không',
+    'Starlight': 'Ánh sao',
+    'Gold dust': 'Kim tuyến',
+    'Snow': 'Tuyết',
+    'Bubbles': 'Bong bóng',
+    'Slanted rain': 'Mưa xiên',
+    'Petals': 'Cánh hoa',
+    'Fireflies': 'Đom đóm',
+    'Embers': 'Tàn lửa',
+    'Music notes': 'Nốt nhạc',
+    'Confetti': 'Pháo giấy',
+    'Hearts': 'Trái tim',
+    'Particles cover the whole playlist frame. Status labels show singing, chatting or the next-song countdown.': 'Hạt phủ toàn khung playlist. Nhãn trạng thái hiện đang hát, đang trò chuyện hoặc sắp tới bài tiếp.',
     'Output frame': 'Khung đầu ra',
     'Canvas dimensions': 'Kích thước khung hình',
     'Frame size': 'Kích thước khung',
@@ -217,7 +268,7 @@ const ManokaraStudio = (() => {
       ready: true,
       title: titles[0],
       effect: live?.effect || 'clean',
-      lrc: live?.effect === 'karaoke-classic' ? '[00:00.00]<00:00.00>Người <00:00.65>hỏi <00:01.20>anh <00:01.85>rằng <00:02.70>vì <00:03.35>sao <00:04.05>trời <00:04.85>lại <00:05.65>mưa<00:07.60>\n[00:08.00]<00:08.00>Người <00:08.60>hỏi <00:09.20>vì <00:09.80>sao <00:10.40>mình <00:11.00>không <00:11.60>giữ <00:12.20>được <00:12.80>nhau <00:13.40>nữa<00:15.60>\n[00:16.00]Một câu hát nối thêm một câu hát\n[00:24.00]Cùng hát theo dòng lời của bạn\n[00:28.00]' : '[00:00.00]Your song, your stage\n[00:05.00]Let the words follow the music\n[00:10.00]Một góc nhỏ cho lời hát\n[00:15.00]君の歌を聞かせて\n[00:20.00]Sing your way\n[00:25.00]Your song, your stage',
+      lrc: live?.effect === 'karaoke-classic' || String(live?.effect || '').startsWith('motion-') ? '[00:00.00]<00:00.00>Người <00:00.65>hỏi <00:01.20>anh <00:01.85>rằng <00:02.70>vì <00:03.35>sao <00:04.05>trời <00:04.85>lại <00:05.65>mưa<00:07.60>\n[00:08.00]<00:08.00>Người <00:08.60>hỏi <00:09.20>vì <00:09.80>sao <00:10.40>mình <00:11.00>không <00:11.60>giữ <00:12.20>được <00:12.80>nhau <00:13.40>nữa<00:15.60>\n[00:16.00]Một câu hát nối thêm một câu hát\n[00:24.00]Cùng hát theo dòng lời của bạn\n[00:28.00]' : '[00:00.00]Your song, your stage\n[00:05.00]Let the words follow the music\n[00:10.00]Một góc nhỏ cho lời hát\n[00:15.00]君の歌を聞かせて\n[00:20.00]Sing your way\n[00:25.00]Your song, your stage',
       romajiLrc: '',
       time,
       sampledAt: Date.now(),
@@ -290,7 +341,7 @@ const ManokaraStudio = (() => {
       stage.className = 'preset-canvas';
       host.append(stage);
       const preset = O.defaults(theme),
-        renderer = O.createPlaylist(stage);
+        renderer = O.createPlaylist(stage, { particles: false, transitions: false });
       renderer.render(preset, {
         now: 'Blue hour',
         next: 'Fly Me to the Moon',
@@ -445,7 +496,11 @@ const ManokaraStudio = (() => {
       studioFrame: config.width + 'x' + config.height,
       studioLayout: p.layout,
       studioScrollSpeed: p.scrollSpeed,
-      studioScrollPause: p.scrollPause
+      studioScrollPause: p.scrollPause,
+      studioTransition: p.transition,
+      studioStatusLabels: p.statusLabels,
+      studioParticles: p.particles,
+      studioParticleDensity: p.particleDensity
     };
     for (const [id, value] of Object.entries(values)) {
       const el = root.querySelector('#' + id);
@@ -674,7 +729,11 @@ const ManokaraStudio = (() => {
       studioHideIdle: 'hideIdle',
       studioAutoScroll: 'autoScroll',
       studioScrollSpeed: 'scrollSpeed',
-      studioScrollPause: 'scrollPause'
+      studioScrollPause: 'scrollPause',
+      studioTransition: 'transition',
+      studioStatusLabels: 'statusLabels',
+      studioParticles: 'particles',
+      studioParticleDensity: 'particleDensity'
     };
     lifecycle.listen(root, 'change', async e => {
       const el = e.target;

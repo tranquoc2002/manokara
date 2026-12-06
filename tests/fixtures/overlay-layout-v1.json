@@ -78,7 +78,11 @@
             "align": "left",
             "bold": false
           }
-        }
+        },
+        "transition": "slide",
+        "particles": "none",
+        "particleDensity": 100,
+        "statusLabels": "off"
       }
     }
   },
@@ -161,7 +165,11 @@
             "align": "left",
             "bold": false
           }
-        }
+        },
+        "transition": "slide",
+        "particles": "none",
+        "particleDensity": 100,
+        "statusLabels": "off"
       }
     }
   },
@@ -244,7 +252,11 @@
             "align": "left",
             "bold": false
           }
-        }
+        },
+        "transition": "slide",
+        "particles": "none",
+        "particleDensity": 100,
+        "statusLabels": "off"
       }
     }
   },
@@ -327,7 +339,11 @@
             "align": "left",
             "bold": false
           }
-        }
+        },
+        "transition": "slide",
+        "particles": "none",
+        "particleDensity": 100,
+        "statusLabels": "off"
       }
     }
   },
@@ -489,7 +505,11 @@
             "align": "left",
             "bold": false
           }
-        }
+        },
+        "transition": "slide",
+        "particles": "none",
+        "particleDensity": 100,
+        "statusLabels": "off"
       }
     }
   },
@@ -651,7 +671,11 @@
             "align": "left",
             "bold": false
           }
-        }
+        },
+        "transition": "slide",
+        "particles": "none",
+        "particleDensity": 100,
+        "statusLabels": "off"
       }
     }
   },
@@ -813,7 +837,11 @@
             "align": "left",
             "bold": false
           }
-        }
+        },
+        "transition": "slide",
+        "particles": "none",
+        "particleDensity": 100,
+        "statusLabels": "off"
       }
     }
   },
@@ -975,7 +1003,11 @@
             "align": "left",
             "bold": false
           }
-        }
+        },
+        "transition": "slide",
+        "particles": "none",
+        "particleDensity": 100,
+        "statusLabels": "off"
       }
     }
   },
@@ -1137,7 +1169,11 @@
             "align": "left",
             "bold": false
           }
-        }
+        },
+        "transition": "slide",
+        "particles": "none",
+        "particleDensity": 100,
+        "statusLabels": "off"
       }
     }
   },
@@ -1299,7 +1335,11 @@
             "align": "left",
             "bold": false
           }
-        }
+        },
+        "transition": "slide",
+        "particles": "none",
+        "particleDensity": 100,
+        "statusLabels": "off"
       }
     }
   },
@@ -1418,7 +1458,11 @@
             "align": "left",
             "bold": false
           }
-        }
+        },
+        "transition": "slide",
+        "particles": "none",
+        "particleDensity": 100,
+        "statusLabels": "off"
       }
     }
   },
@@ -1527,7 +1571,11 @@
             "align": "left",
             "bold": false
           }
-        }
+        },
+        "transition": "slide",
+        "particles": "none",
+        "particleDensity": 100,
+        "statusLabels": "off"
       }
     }
   }

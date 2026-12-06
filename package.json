@@ -8,12 +8,14 @@
     "build:romaji": "node scripts/build-romaji.cjs",
     "build:react": "node scripts/build-react.cjs",
     "dev:react": "vite --config vite.dev.config.js",
-    "build:overlay": "node scripts/build-overlay.cjs"
+    "build:overlay": "node scripts/build-overlay.cjs",
+    "build:motion": "node scripts/build-motion.cjs"
   },
   "devDependencies": {
     "@fontsource-variable/geist": "5.3.0",
     "@phosphor-icons/core": "2.1.1",
     "@vitejs/plugin-react": "^5.2.0",
+    "@vysmo/text": "0.5.0",
     "esbuild": "0.25.12",
     "kuroshiro": "1.2.0",
     "kuroshiro-analyzer-kuromoji": "1.1.0",

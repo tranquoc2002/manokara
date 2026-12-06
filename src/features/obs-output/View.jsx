@@ -2,7 +2,22 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { appRuntime } from '../../app/feature-runtime.mjs';
 import { useFeature, useSongDraft } from '../../shared/use-feature-store.js';
 import { lyricFonts } from '../../manokara-fonts.js';
+import { EFFECT_GROUPS, EffectGallery } from './EffectGallery.jsx';
 const h = React.createElement;
+const MOTION_PARTICLE_OPTIONS = [
+  ['auto', 'Theme default'], ['none', 'None'], ['starlight', 'Starlight'], ['golddust', 'Gold dust'], ['snow', 'Snow'],
+  ['bubbles', 'Bubbles'], ['rain', 'Slanted rain'], ['petals', 'Petals'], ['fireflies', 'Fireflies'], ['embers', 'Embers'],
+  ['notes', 'Music notes'], ['confetti', 'Confetti'], ['hearts', 'Hearts']
+];
+const MOTION_ENTER_OPTIONS = [
+  'enter/fade-up', 'enter/blur-in', 'enter/scale-in', 'enter/elastic-rise', 'enter/flip-x', 'enter/depth-zoom',
+  'enter/haze-scatter-spring', 'enter/soar-swarm', 'enter/swipe-scatter', 'enter/glide-scatter', 'enter/expand-scatter',
+  'enter/drop-scatter-bounce-word', 'enter/bloom-scatter', 'enter/grow-spring', 'enter/lift-spring', 'enter/slide-bounce',
+  'enter/swirl-scatter', 'enter/tilt-in-spring', 'enter/topple', 'enter/spin-scatter', 'enter/pivot-scatter',
+  'enter/fold-in-scatter-bounce', 'enter/rotate-y-in-deep', 'enter/stretch-x-bounce', 'enter/haze-outward',
+  'enter/glide-outward', 'enter/loom', 'enter/soar-bounce', 'enter/settle-scatter', 'enter/flip-up-spring'
+];
+const presetLabel = name => name.replace(/^enter\//, '').split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
 export function OBSSettings({
   state
 }) {
@@ -30,7 +45,8 @@ export function OBSAppearanceSettings({
   return <> <section className="section-divider" aria-label={text("Lyric animation")}>      <h3>Lyric animation</h3><SongStyleSettings state={state} />      <div className="settings-grid">        <label className="field wide"><span>Visual style</span><select id="lfx" value={controls.lfx} onChange={event => {
             appRuntime.controls.set('lfx', event.currentTarget.value);
             change(event);
-          }}>          <option value="jizura">JIZURA Auto · full effects</option><option value="karaoke-classic">Classic karaoke · two-line sweep</option>          <optgroup label="Folia Major · original visualizers">            <option value="folia-classic">Folia · Luminous</option><option value="folia-cadenza">Folia · Mindscape</option><option value="folia-partita">Folia · Cloud Steps</option><option value="folia-fume">Folia · Fume</option><option value="folia-tilt">Folia · Tilt</option><option value="folia-claddagh">Folia · Claddagh</option><option value="folia-monet">Folia · Monet</option><option value="folia-diorama">Folia · Diorama</option><option value="folia-pendolo">Folia · Pendolo</option><option value="folia-sonnet">Folia · Sonnet</option><option value="folia-tempera">Folia · Tempera</option><option value="folia-lumiere">Folia · Lumiere</option>          </optgroup>          <option value="tempera">Tempera · ink</option><option value="sonnet">Sonnet · kinetic focus</option><option value="lumiere">Lumiere · light reveal</option><option value="hanabi">Hanabi · character burst</option><option value="clean">Clean fade</option><option value="word-pop">Word pop</option><option value="neon">Neon sweep</option><option value="glitch">Glitch hit</option>        </select></label>        <label className="field"><span>Background</span><select id="lbgmode" value={controls.lbgmode} onChange={event => {
+          }}>{EFFECT_GROUPS.map(group => group.id === 'motion' || group.id === 'folia' ? <optgroup key={group.id} label={text(group.label)}>{group.options.map(([value, label]) => <option key={value} value={value}>{text(label)}</option>)}</optgroup> : group.options.map(([value, label]) => <option key={value} value={value}>{text(label)}</option>))}</select></label>
+        <div className="field wide fxg-field"><EffectGallery value={controls.lfx} text={text} onPick={value => { appRuntime.controls.set('lfx', value); appRuntime.commands.actions('obs')?.settingChanged('lfx'); }} /></div>        <label className="field"><span>Background</span><select id="lbgmode" value={controls.lbgmode} onChange={event => {
             appRuntime.controls.set('lbgmode', event.currentTarget.value);
             change(event);
           }}><option value="transparent">Transparent</option><option value="green">Green screen</option></select></label>        <label className="field"><span>Color palette</span><select id="ltheme" value={controls.ltheme} onChange={event => {
@@ -45,7 +61,16 @@ export function OBSAppearanceSettings({
           }} /></label>        <label id="classicColorField" className="field" hidden={!state.classic}><span>Sung highlight</span><input type="color" id="lclassiccolor" value={controls.lclassiccolor} onChange={event => {
             appRuntime.controls.set('lclassiccolor', event.currentTarget.value);
             change(event);
-          }} /></label>      </div>      <small id="classicHint" hidden={!state.classic}>Two alternating lines, white words and a sung highlight. Enhanced LRC follows word timestamps; regular LRC estimates the sweep. Choose Sung highlight or a color palette for the sweep (blue by default).</small>      <div className="row spaced"><button className="s" id="lrandom" type="button" title={state.randomTitle} disabled={!state.jizura} onClick={() => appRuntime.commands.actions('obs')?.randomizeJizura()}>{icon('shuffle')}Shuffle JIZURA style</button></div>      <div className="output-reaction"><button className="s" id="audioReaction" type="button">Enable audio reaction</button><small id="audioStatus">Share the karaoke tab with tab audio enabled. No recording.</small></div>    </section>    <section className="section-divider" aria-label="Output typography">      <h3>Type &amp; layout</h3>      <div className="type-settings">        <label className="field"><span>Font family</span><select id="lfont" disabled={state.jizura} value={controls.lfont} onChange={event => {
+          }} /></label>      </div>      <small id="classicHint" hidden={!state.classic}>Two alternating lines, white words and a sung highlight. Enhanced LRC follows word timestamps; regular LRC estimates the sweep. Choose Sung highlight or a color palette for the sweep (blue by default).</small>      <div id="motionSettings" className="settings-grid motion-settings" hidden={!state.motion}>        <label className="field"><span>{text('Particles')}</span><select id="lmpart" value={controls.lmpart || 'auto'} onChange={event => {
+            appRuntime.controls.set('lmpart', event.currentTarget.value);
+            change(event);
+          }}>{MOTION_PARTICLE_OPTIONS.map(([value, label]) => <option key={value} value={value}>{text(label)}</option>)}</select></label>        <label className="field"><span>{text('Particle density')}</span><div className="settings-inline"><input type="range" id="lmdens" min="0" max="300" step="10" aria-label={text('Particle density')} value={controls.lmdens ?? '100'} onChange={event => {
+              appRuntime.controls.set('lmdens', event.currentTarget.value);
+              change(event);
+            }} /></div></label>        <label className="field wide"><span>{text('Line entrance')}</span><select id="lmenter" value={controls.lmenter || 'auto'} onChange={event => {
+            appRuntime.controls.set('lmenter', event.currentTarget.value);
+            change(event);
+          }}><option value="auto">{text('Theme default')}</option>{MOTION_ENTER_OPTIONS.map(name => <option key={name} value={name}>{presetLabel(name)}</option>)}</select></label>        <small className="setting-help wide">{text('Motion scenes follow word timing when the lyric has it (TTML, YRC, QRC, Enhanced LRC). Entrance presets come from the MIT @vysmo/text catalog.')}</small>      </div>      <div className="row spaced"><button className="s" id="lrandom" type="button" title={state.randomTitle} disabled={!state.jizura} onClick={() => appRuntime.commands.actions('obs')?.randomizeJizura()}>{icon('shuffle')}Shuffle JIZURA style</button></div>      <div className="output-reaction"><button className="s" id="audioReaction" type="button">Enable audio reaction</button><small id="audioStatus">Share the karaoke tab with tab audio enabled. No recording.</small></div>    </section>    <section className="section-divider" aria-label="Output typography">      <h3>Type &amp; layout</h3>      <div className="type-settings">        <label className="field"><span>Font family</span><select id="lfont" disabled={state.jizura} value={controls.lfont} onChange={event => {
             appRuntime.controls.set('lfont', event.currentTarget.value);
             change(event);
           }}>{lyricFonts.map(([name], index) => <option key={index} value={index}>{text(name)}</option>)}</select></label>        <label className="field"><span>Custom font</span><input id="lfc" maxLength="120" placeholder="An installed or Google font" disabled={state.jizura} value={controls.lfc} onChange={event => {

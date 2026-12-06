@@ -11,7 +11,7 @@ def asset_manifest():
              "manokara-playlist.css", "manokara-viewer.js", "manokara-viewer.css",
              "manokara-ui.css", "manokara-icons.svg",
              "manokara-tour.css", "manokara-search.css",
-             "manokara-effects.css", "manokara-effects.js", "manokara-jizura.js", "manokara-jizura-adapter.js",
+             "manokara-effects.css", "manokara-effects.js", "manokara-motion.css", "manokara-motion.js", "manokara-jizura.js", "manokara-jizura-adapter.js",
              "manokara-core.js", "manokara-lyrics.js", "manokara-romaji-worker.js",
              "manokara-relay.js", "manokara-pitch.js", "manokara-pitch.css",
              "manokara-tab-audio.html", "manokara-tab-audio.js", "manokara-tab-audio.css"]
@@ -21,6 +21,9 @@ def asset_manifest():
     for file in (ROOT / "ui-assets").iterdir():
         if file.is_file() and file.suffix in (".css", ".svg", ".woff2", ".txt"):
             result["/ui-assets/" + file.name] = file
+    # Real captures of each lyric effect, shown as picker thumbnails.
+    for file in (ROOT / "effect-thumbs").glob("*.webp"):
+        result["/effect-thumbs/" + file.name] = file
     # Only the converter, dictionary blobs and notices are served from this directory.
     for file in (ROOT / "romaji-assets").rglob("*"):
         if file.is_file() and file.suffix in (".js", ".gz", ".txt"):
@@ -29,7 +32,7 @@ def asset_manifest():
         if file.suffix in (".js", ".css", ".png") and file.is_file():
             result["/folia-assets/" + file.name] = file
     # Explicit source/notice downloads; arbitrary files and the Python server are never assets.
-    for name in ("FOLIA-MAJOR-SOURCE.zip", "FOLIA-MAJOR-LICENSE.txt", "FOLIA-MAJOR-NOTICE.txt", "JIZURA-LICENSE.txt", "JIZURA-THIRD-PARTY-NOTICES.md"):
+    for name in ("FOLIA-MAJOR-SOURCE.zip", "FOLIA-MAJOR-LICENSE.txt", "FOLIA-MAJOR-NOTICE.txt", "JIZURA-LICENSE.txt", "JIZURA-THIRD-PARTY-NOTICES.md", "VYSMO-LICENSE.txt"):
         result["/sources/" + name] = ROOT / name
     for name in ("manokara-folia.tsx", "manokara-folia.html", "manokara-folia.css", "vite.manokara.config.mts", "ObsWebSourceApp.tsx"):
         result["/sources/FOLIA-INTEGRATION-SOURCE/" + name] = ROOT / "FOLIA-INTEGRATION-SOURCE" / name

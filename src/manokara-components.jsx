@@ -446,7 +446,16 @@ function OverlayStudioSurface() {
     minimal: 'Let the type speak',
     card: 'Artwork in the spotlight',
     vinyl: 'At the turntable',
-    signal: 'A compact lower third'
+    signal: 'A compact lower third',
+    carousel: 'A sliding card rail',
+    poster: 'Big headline poster',
+    tanzaku: 'Vertical paper strips',
+    sticker: 'Playful die-cut stickers',
+    ticket: 'A ticket stub setlist',
+    film: 'Film strip frames',
+    nightglass: 'Frosted night glass',
+    pastel: 'Soft pastel cards',
+    line: 'Thin white lines'
   };
   const themes = window.ManokaraOverlay?.themes || ['glass', 'paper', 'minimal', 'card', 'vinyl', 'signal'];
   return <div className="studio-react-shell">
@@ -588,6 +597,17 @@ function OverlayStudioSurface() {
           <label className="inline-check"><input id="studioNumbering" type="checkbox" />{copy('Show numbers')}</label>
           <label className="inline-check"><input id="studioProgress" type="checkbox" />{copy('Show progress')}</label>
           <label className="inline-check"><input id="studioHideIdle" type="checkbox" />{copy('Hide when idle')}</label>
+          <div className="studio-fields studio-motion-fields">
+            <label className="field">{copy('Song change animation')}<select id="studioTransition">{option('none', 'No animation')}{option('fade', 'Fade')}{option('slide', 'Slide up')}{option('flip', 'Flip')}{option('pop', 'Pop')}{option('blur', 'Blur focus')}</select></label>
+            <label className="field">{copy('Status label')}<select id="studioStatusLabels">{option('off', 'Hidden')}{option('en', 'English')}{option('vi', 'Tiếng Việt')}{option('ja', '日本語')}</select></label>
+            <label className="field">{copy('Particles')}<select id="studioParticles">{option('none', 'None')}{option('starlight', 'Starlight')}{option('golddust', 'Gold dust')}{option('snow', 'Snow')}{option('bubbles', 'Bubbles')}{option('rain', 'Slanted rain')}{option('petals', 'Petals')}{option('fireflies', 'Fireflies')}{option('embers', 'Embers')}{option('notes', 'Music notes')}{option('confetti', 'Confetti')}{option('hearts', 'Hearts')}</select></label>
+            {field('Particle density (%)', 'studioParticleDensity', 'number', {
+              min: 0,
+              max: 300,
+              step: 10
+            })}
+          </div>
+          <small>{copy('Particles cover the whole playlist frame. Status labels show singing, chatting or the next-song countdown.')}</small>
           <button className="ghost" data-action="history">{copy('Clear sung history')}</button>
         </details>
         <details className="studio-section studio-accordion studio-export">

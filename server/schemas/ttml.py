@@ -195,7 +195,9 @@ def convert_ttml(source):
     author = ", ".join(info.get("ttmlAuthorGithubLogin", [])[:8])
     full_duration = time_value(body.get("dur")) or time_value(body.get("end"))
     def tag(key, value):
-        return f"[{key}:{re.sub(r'[\[\]\r\n]', ' ', value)}]" if value else ""
+        # Python 3.11 rejects backslashes inside f-string expressions.
+        clean = re.sub(r'[\[\]\r\n]', ' ', value) if value else ""
+        return f"[{key}:{clean}]" if value else ""
     lines = list(filter(None, (tag("re", "Manokara TTML"), tag("ti", title), tag("ar", artist), tag("by", author),
                                tag("length", stamp(full_duration)) if full_duration else "")))
     for index, line in enumerate(entries):

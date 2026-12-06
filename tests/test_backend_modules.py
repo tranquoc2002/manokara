@@ -62,6 +62,8 @@ def test_routes_retain_paths_names_methods_and_security_middleware(tmp_path):
         ('/__lyric-owner', {'POST'}, 'relay_owner'), ('/__lyric-state', {'GET', 'HEAD', 'POST'}, 'relay_state'),
         ('/__youtube', {'POST'}, 'youtube_lookup'), ('/__youtube/title', {'POST'}, 'youtube_title'),
         ('/__youtube/search', {'POST'}, 'youtube_search'), ('/__youtube/media', {'GET', 'HEAD'}, 'youtube_media'),
+        ('/__lyrics/providers', {'POST'}, 'providers'), ('/__lyrics/import-ttml', {'POST'}, 'import_ttml'),
+        ('/__lyrics/search', {'POST'}, 'search'),
         ('/healthz', {'GET', 'HEAD'}, 'health'), ('/{path:path}', {'GET', 'HEAD'}, 'assets')]
     try:
         assert [(route.path, route.methods, route.name) for route in app.routes] == expected

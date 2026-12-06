@@ -1274,10 +1274,12 @@ export function initManokaraController() {
   function syncFxInputs() {
     const effect = controls.get("lfx"),
       classic = effect === 'karaoke-classic',
-      jizura = effect === 'jizura';
+      jizura = effect === 'jizura',
+      motion = String(effect).startsWith('motion-');
     appRuntime.ui.updateOBSSettingsState({
       classic,
       jizura,
+      motion,
       randomTitle: uiText(jizura ? 'Reroll the JIZURA lyric-motion style for the current song' : 'Select JIZURA to randomize its lyric-motion style'),
       language: ManokaraI18n.language
     });
@@ -1450,7 +1452,10 @@ export function initManokaraController() {
       effect,
       centerFree: controls.get("lcenter"),
       centerShape: controls.get("lshape"),
-      colorTheme: controls.get("ltheme")
+      colorTheme: controls.get("ltheme"),
+      motionParticles: controls.get("lmpart") || 'auto',
+      motionEnter: controls.get("lmenter") || 'auto',
+      motionDensity: Math.max(0, Math.min(300, Number(controls.get("lmdens")) || 0))
     };
     snapshot.overlay = window.ManokaraStudio.serialized;
     snapshot.playlist = playlistMetadata();

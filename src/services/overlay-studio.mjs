@@ -6,7 +6,8 @@ import { createLifecycle } from './lifecycle.mjs';
 const geometryFields = new Set(['x', 'y', 'w', 'h']);
 const textFields = new Set(['size', 'label', 'align', 'bold', 'visible']);
 const appearanceFields = new Set(['foreground', 'accent', 'background', 'opacity', 'radius', 'font',
-  'limit', 'listMode', 'numbering', 'progress', 'hideIdle', 'autoScroll', 'scrollSpeed', 'scrollPause']);
+  'limit', 'listMode', 'numbering', 'progress', 'hideIdle', 'autoScroll', 'scrollSpeed', 'scrollPause',
+  'transition', 'particles', 'particleDensity', 'statusLabels']);
 function freeze(value) {
   if (value && typeof value === 'object' && !Object.isFrozen(value)) {
     Object.freeze(value); for (const child of Object.values(value)) freeze(child);

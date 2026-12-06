@@ -2808,3 +2808,27 @@ kbd {
     min-height: 0
   }
 }
+
+/* ── Effect gallery: one real capture per lyric effect ──────────────────────────
+   Images live in outputs/effect-thumbs (320x180 WebP, same English sample line
+   for every effect). Hover or selection adds a slow push-in. */
+.fxg-field { display: block; }
+.fxg { display: grid; gap: 10px; }
+.fxg-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.fxg-chip { min-height: 28px; padding: 3px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--input); color: var(--mu); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.fxg-chip:hover { background: var(--hover); color: var(--fg); }
+.fxg-chip[aria-pressed="true"] { background: var(--ac); border-color: var(--ac); color: var(--ac-fg); }
+.fxg-group { display: grid; gap: 6px; }
+.fxg-heading { margin: 4px 0 0; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mu); }
+.fxg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+.fxg-tile { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; min-width: 0; padding: 4px 4px 6px; border: 1px solid var(--line); border-radius: 11px; background: var(--input); color: var(--fg); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, transform .15s, box-shadow .15s; }
+.fxg-tile:hover { border-color: color-mix(in srgb, var(--ac) 55%, var(--line)); transform: translateY(-1px); }
+.fxg-tile:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+.fxg-tile[aria-pressed="true"] { border-color: var(--ac); box-shadow: 0 0 0 1px var(--ac), 0 6px 18px #0002; }
+.fxg-name { padding: 0 3px; font-size: 11.5px; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fxg-tile[aria-pressed="true"] .fxg-name::before { content: "● "; color: var(--ac); }
+.fxg-thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: #111714; }
+.fxg-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s cubic-bezier(.2, .7, .2, 1), filter .3s; user-select: none; }
+.fxg-tile:not([aria-pressed="true"]) .fxg-thumb img { filter: saturate(.85) brightness(.92); }
+.fxg-tile:hover .fxg-thumb img, .fxg-tile:focus-visible .fxg-thumb img, .fxg-tile[aria-pressed="true"] .fxg-thumb img { transform: scale(1.08); filter: none; }
+@media (prefers-reduced-motion: reduce) { .fxg-thumb img, .fxg-tile { transition: none; } .fxg-tile:hover .fxg-thumb img, .fxg-tile[aria-pressed="true"] .fxg-thumb img { transform: none; } }

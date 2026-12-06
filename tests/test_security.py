@@ -262,6 +262,65 @@ def test_frontend_default_snapshot_is_accepted(client):
     assert client.post(f'/__lyric-state?room={info["room"]}', json=payload).status_code == 200
 
 
+def motion_payload(**extra):
+    payload = {"writerId": "writer-A", "ready": True, "effect": "motion-golddust",
+               "motionParticles": "snow", "motionEnter": "enter/blur-in", "motionDensity": 150}
+    payload.update(extra)
+    return payload
+
+
+def test_motion_snapshot_fields_are_accepted(client):
+    open_session(client)
+    info = room(client)
+    claim(client, info["room"])
+    endpoint = f'/__lyric-state?room={info["room"]}'
+    assert client.post(endpoint, json=motion_payload()).status_code == 200
+    assert client.post(endpoint, json=motion_payload(motionParticles="auto", motionEnter="auto", motionDensity=0)).status_code == 200
+
+
+@pytest.mark.parametrize("field,value", [("motionParticles", "lasers"), ("motionEnter", "enter/<b>"),
+    ("motionEnter", "../enter/x"), ("motionDensity", 301), ("motionDensity", -1), ("effect", "motion-unknown")])
+def test_malformed_motion_fields_rejected(client, field, value):
+    open_session(client)
+    info = room(client)
+    claim(client, info["room"])
+    assert client.post(f'/__lyric-state?room={info["room"]}', json=motion_payload(**{field: value})).status_code == 400
+
+
+def overlay_payload(**playlist):
+    fixture = json.loads((Path(__file__).parent / "fixtures/overlay-layout-v1.json").read_text(encoding="utf-8"))
+    config = fixture[0]["expected"]
+    config["playlist"].update(playlist)
+    return {"writerId": "writer-A", "ready": True, "overlay": json.dumps(config)}
+
+
+@pytest.mark.parametrize("playlist", [{"theme": "nightglass", "particles": "starlight", "particleDensity": 70},
+    {"theme": "carousel", "transition": "flip", "statusLabels": "vi"}, {"theme": "line", "transition": "none"}])
+def test_new_playlist_themes_and_motion_options_are_accepted(client, playlist):
+    open_session(client)
+    info = room(client)
+    claim(client, info["room"])
+    assert client.post(f'/__lyric-state?room={info["room"]}', json=overlay_payload(**playlist)).status_code == 200
+
+
+@pytest.mark.parametrize("playlist", [{"theme": "holo"}, {"transition": "spin"}, {"particles": "lasers"},
+    {"particleDensity": 999}, {"statusLabels": "fr"}])
+def test_malformed_playlist_motion_options_rejected(client, playlist):
+    open_session(client)
+    info = room(client)
+    claim(client, info["room"])
+    assert client.post(f'/__lyric-state?room={info["room"]}', json=overlay_payload(**playlist)).status_code == 400
+
+
+def test_effect_thumbnails_are_served_as_webp_only_from_the_manifest(client):
+    response = client.get("/effect-thumbs/motion-starlit.webp")
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "image/webp"
+    assert response.content[:4] == b"RIFF" and response.content[8:12] == b"WEBP"
+    assert client.get("/effect-thumbs/").status_code == 404
+    assert client.get("/effect-thumbs/../manokara_server.py").status_code == 404
+
+
 def test_static_files_are_allowlisted_and_headers_present(client, tmp_path, monkeypatch):
     for path in ("/manokara_server.py", "/manokara_media.py", "/.env", "/folia-assets/", "/FOLIA-INTEGRATION-SOURCE/", "/README.md", "/__open-browser"):
         assert client.get(path).status_code == 404

@@ -142,3 +142,150 @@
 .playlist-output[data-layout="unified"] .playlist-next-number{right:0;bottom:0;font-size:1.8em}
 .playlist-output[data-layout="unified"][data-theme="paper"] .playlist-group{border-color:#57472e40;box-shadow:4px 5px 0 #29241d18}
 .playlist-output[data-layout="unified"][data-theme="minimal"] .playlist-group{border:0;border-left:2px solid var(--playlist-accent);box-shadow:none}
+
+/* Particles, status labels and song-change motion (shared by every theme). */
+.playlist-particles{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.playlist-status-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.5em;margin:0 0 .55em;padding:.28em .75em;border-radius:999px;font-size:.34em;font-weight:700;letter-spacing:.08em;line-height:1.2;text-transform:uppercase;color:var(--playlist-accent);background:color-mix(in srgb,var(--playlist-accent) 18%,transparent)}
+.playlist-status-label[hidden]{display:none}
+.playlist-status-label::before{content:'';width:.6em;height:.6em;border-radius:50%;background:currentColor}
+.playlist-output[data-status="playing"] .playlist-status-label::before{animation:playlist-blink 1.3s ease-in-out infinite}
+.playlist-output[data-status="mc"] .playlist-status-label{color:#f9a8d4;background:#f472b62e}
+.playlist-output[data-status="counting"] .playlist-status-label{color:#fde68a;background:#facc152e}
+.playlist-output[data-status="paused"] .playlist-status-label{opacity:.7}
+@keyframes playlist-blink{50%{opacity:.25}}
+
+/* Horizontal rails (Carousel, Tanzaku, Film): cards slide to keep the current song centred. */
+.playlist-output[data-rail="true"] [data-block="list"] .playlist-content{overflow:hidden}
+.playlist-output[data-rail="true"] .playlist-list-track{display:flex;gap:16px;width:max-content;transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+.playlist-output[data-rail="true"] .playlist-list-row{flex:none;width:250px;flex-direction:column;align-items:flex-start;gap:.15em;padding:.7em .9em;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:calc(var(--playlist-radius) * .6);background:color-mix(in srgb,currentColor 6%,transparent);opacity:.58;transform:scale(.93);transition:transform .5s,opacity .5s,border-color .5s}
+.playlist-output[data-rail="true"] .playlist-list-row[data-current="true"]{opacity:1;transform:scale(1);border-color:var(--playlist-accent);box-shadow:inset 0 0 0 1px var(--playlist-accent),0 6px 22px #0004}
+@media(prefers-reduced-motion:reduce){.playlist-output .playlist-list-track,.playlist-output .playlist-list-row{transition:none!important}}
+
+/* Carousel: glass now-playing card beside a sliding queue rail. */
+.playlist-output[data-theme="carousel"] .playlist-block{padding:22px 26px;border-color:#ffffff2a;background-image:linear-gradient(160deg,#ffffff16,transparent 55%);box-shadow:0 14px 40px #0005}
+.playlist-output[data-theme="carousel"] h2{font-size:.3em;letter-spacing:.2em;margin-bottom:12px}
+.playlist-output[data-theme="carousel"] [data-block="current"]{padding-left:168px}
+.playlist-output[data-theme="carousel"] [data-block="current"] .playlist-content{position:static}
+.playlist-output[data-theme="carousel"] .playlist-art{position:absolute;left:22px;top:22px;width:128px;height:128px;border-radius:16px;box-shadow:0 8px 24px #0006}
+.playlist-output[data-theme="carousel"] .playlist-art-monogram{font-size:64px}
+.playlist-output[data-theme="carousel"] [data-block="current"] .playlist-song-title{-webkit-line-clamp:2;letter-spacing:-.01em}
+.playlist-output[data-theme="carousel"] .playlist-state{top:22px;right:22px}
+.playlist-output[data-theme="carousel"] .playlist-position{display:none}
+.playlist-output[data-theme="carousel"] .playlist-progress{margin-top:14px}
+.playlist-output[data-theme="carousel"] .playlist-list-row{width:230px;background:#ffffff0d}
+
+/* Poster: oversized headline with an accent offset shadow. */
+.playlist-output[data-theme="poster"] .playlist-block{border:0;border-radius:0;box-shadow:none;padding:30px 36px}
+.playlist-output[data-theme="poster"] [data-block="current"]{background:transparent}
+.playlist-output[data-theme="poster"] h2{display:inline-block;padding:.35em .7em;margin-bottom:.9em;background:var(--playlist-accent);color:#111;font-size:.26em;letter-spacing:.24em}
+.playlist-output[data-theme="poster"] [data-block="current"] .playlist-song-title{line-height:1.02;text-transform:uppercase;letter-spacing:-.02em;font-weight:800;-webkit-line-clamp:3;text-shadow:.055em .055em 0 var(--playlist-accent),0 6px 24px #0007}
+.playlist-output[data-theme="poster"] .playlist-position{opacity:.9;color:var(--playlist-accent);font-weight:800;font-size:.6em}
+.playlist-output[data-theme="poster"] .playlist-state{top:-1.6em}
+.playlist-output[data-theme="poster"] .playlist-progress{height:6px;border-radius:0;max-width:60%}
+.playlist-output[data-theme="poster"] .playlist-progress i{background:var(--playlist-accent)}
+.playlist-output[data-theme="poster"] .playlist-list-row{border-bottom:2px solid color-mix(in srgb,currentColor 14%,transparent);font-weight:600}
+.playlist-output[data-theme="poster"] .playlist-index{font-size:.9em;font-weight:800;opacity:1;color:var(--playlist-accent)}
+.playlist-output[data-theme="poster"] .playlist-list-row[data-current="true"]{color:#111;background:var(--playlist-accent);padding-left:.4em;padding-right:.4em}
+.playlist-output[data-theme="poster"] .playlist-list-row[data-current="true"] .playlist-index{color:#111}
+.playlist-output[data-theme="poster"] [data-block="next"]{border-left:12px solid var(--playlist-accent)}
+
+/* Tanzaku: vertical paper strips with a red seal; the queue is a rail of strips. */
+.playlist-output[data-theme="tanzaku"] .playlist-block{border-color:#5a3e2b33;box-shadow:3px 5px 0 #2b211812,0 10px 28px #0003;background-image:repeating-linear-gradient(0deg,#5a3e2b08 0 2px,transparent 2px 7px)}
+.playlist-output[data-theme="tanzaku"] [data-block="current"]{padding:36px 24px}
+.playlist-output[data-theme="tanzaku"] [data-block="current"] h2,.playlist-output[data-theme="tanzaku"] [data-block="current"] .playlist-content{writing-mode:vertical-rl;text-orientation:mixed}
+.playlist-output[data-theme="tanzaku"] [data-block="current"] h2{float:right;margin:0 0 0 16px;padding:.4em .2em;background:var(--playlist-accent);color:#fff8ee;border-radius:3px;letter-spacing:.3em}
+.playlist-output[data-theme="tanzaku"] [data-block="current"] .playlist-content{height:100%}
+.playlist-output[data-theme="tanzaku"] [data-block="current"] .playlist-song-title{-webkit-line-clamp:2;font-weight:600;letter-spacing:.08em}
+.playlist-output[data-theme="tanzaku"] [data-block="current"] .playlist-progress{width:3px;height:auto;margin:0 18px 0 0}
+.playlist-output[data-theme="tanzaku"] .playlist-position,.playlist-output[data-theme="tanzaku"] .playlist-time,.playlist-output[data-theme="tanzaku"] .playlist-state{display:none}
+.playlist-output[data-theme="tanzaku"] .playlist-status-label{margin:0 0 0 .6em}
+.playlist-output[data-theme="tanzaku"] [data-block="list"] .playlist-content{height:calc(100% - 2.2em)}
+.playlist-output[data-theme="tanzaku"] [data-block="list"] .playlist-list-track{height:100%}
+.playlist-output[data-theme="tanzaku"] .playlist-list-row{writing-mode:vertical-rl;text-orientation:mixed;width:auto;min-width:84px;height:100%;padding:1.6em .5em .8em;border-radius:4px;background:#fffaf0;border-color:#5a3e2b30;color:#2b2118;align-items:center}
+.playlist-output[data-theme="tanzaku"] .playlist-list-row::before{content:'';position:absolute;top:.55em;left:50%;width:.45em;height:.45em;margin-left:-.225em;border-radius:50%;background:#5a3e2b55}
+.playlist-output[data-theme="tanzaku"] .playlist-list-row[data-current="true"]{background:color-mix(in srgb,var(--playlist-accent) 14%,#fffaf0);color:var(--playlist-accent)}
+.playlist-output[data-theme="tanzaku"] .playlist-list-title{-webkit-line-clamp:1}
+.playlist-output[data-theme="tanzaku"] [data-block="next"]{border-top:4px double var(--playlist-accent)}
+
+/* Sticker: die-cut cards with thick white outlines and a playful tilt. */
+.playlist-output[data-theme="sticker"] .playlist-block{border:6px solid #fff;box-shadow:0 8px 0 #0000001f,0 18px 36px #0003}
+.playlist-output[data-theme="sticker"] [data-block="current"]{transform:rotate(-1.6deg)}
+.playlist-output[data-theme="sticker"] [data-block="list"]{transform:rotate(.7deg)}
+.playlist-output[data-theme="sticker"] [data-block="next"]{transform:rotate(2.4deg)}
+.playlist-output[data-layout="unified"][data-theme="sticker"] .playlist-block{transform:none}
+.playlist-output[data-theme="sticker"] h2{display:inline-block;padding:.35em .9em;border-radius:999px;background:var(--playlist-accent);color:#fff;font-size:.3em;letter-spacing:.14em}
+.playlist-output[data-theme="sticker"] [data-block="current"]{padding-left:150px}
+.playlist-output[data-theme="sticker"] [data-block="current"] .playlist-content{position:static}
+.playlist-output[data-theme="sticker"] .playlist-art{position:absolute;left:22px;top:28px;width:108px;height:108px;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 16px #0003;transform:rotate(-8deg)}
+.playlist-output[data-theme="sticker"] .playlist-art-monogram{font-size:54px}
+.playlist-output[data-theme="sticker"] .playlist-song-title{font-weight:800}
+.playlist-output[data-theme="sticker"] .playlist-progress{height:8px;border-radius:8px}
+.playlist-output[data-theme="sticker"] .playlist-list-row{border-bottom:2px dashed color-mix(in srgb,var(--playlist-accent) 35%,transparent)}
+.playlist-output[data-theme="sticker"] .playlist-list-row[data-current="true"]{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--playlist-accent) 35%,transparent) 52% 88%,transparent 88%)}
+.playlist-output[data-theme="sticker"] .playlist-state{top:0;right:0}
+
+/* Ticket: perforated stubs with side notches and a mono serial number. */
+.playlist-output[data-theme="ticket"] .playlist-block{border:0;box-shadow:0 8px 22px #0003;-webkit-mask:radial-gradient(circle 16px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 16px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat}
+.playlist-output[data-theme="ticket"] [data-block="list"]{-webkit-mask:none;mask:none;border:2px dashed #2d2a2633}
+.playlist-output[data-theme="ticket"] [data-block="current"],.playlist-output[data-theme="ticket"] [data-block="next"]{padding-right:120px}
+.playlist-output[data-theme="ticket"] [data-block="current"]::after,.playlist-output[data-theme="ticket"] [data-block="next"]::after{content:'ADMIT ONE';position:absolute;top:16px;bottom:16px;right:0;width:100px;border-left:2px dashed color-mix(in srgb,currentColor 35%,transparent);writing-mode:vertical-rl;text-align:center;font-size:.28em;letter-spacing:.35em;color:var(--playlist-accent);display:grid;place-items:center}
+.playlist-output[data-theme="ticket"] h2{color:var(--playlist-accent);letter-spacing:.3em;font-size:.3em}
+.playlist-output[data-theme="ticket"] .playlist-song-title{font-weight:700}
+.playlist-output[data-theme="ticket"] .playlist-position{opacity:.5;font-size:.5em;bottom:-6px}
+.playlist-output[data-theme="ticket"] .playlist-position::before{content:'No.'}
+.playlist-output[data-theme="ticket"] .playlist-index::before{content:'#'}
+.playlist-output[data-theme="ticket"] .playlist-list-row{border-bottom:1px dotted #2d2a2644}
+.playlist-output[data-theme="ticket"] .playlist-list-row[data-current="true"]{color:var(--playlist-accent)}
+.playlist-output[data-theme="ticket"] .playlist-next-number{opacity:.2;right:0;bottom:-10px}
+
+/* Film: frames with sprocket holes; the queue scrolls like a strip of film. */
+.playlist-output[data-theme="film"] .playlist-block{padding:44px 28px;border:0;background-image:repeating-linear-gradient(90deg,#ffffffa0 0 12px,transparent 12px 28px),repeating-linear-gradient(90deg,#ffffffa0 0 12px,transparent 12px 28px);background-size:100% 10px,100% 10px;background-position:0 14px,0 calc(100% - 14px);background-repeat:no-repeat;box-shadow:0 12px 34px #0006}
+.playlist-output[data-theme="film"] h2{font-size:.28em;letter-spacing:.3em}
+.playlist-output[data-theme="film"] [data-block="current"]{padding-left:248px}
+.playlist-output[data-theme="film"] [data-block="current"] .playlist-content{position:static}
+.playlist-output[data-theme="film"] .playlist-art{position:absolute;left:28px;top:44px;bottom:44px;width:200px;border-radius:4px;filter:sepia(.25) contrast(1.05)}
+.playlist-output[data-theme="film"] .playlist-art-monogram{font-size:64px}
+.playlist-output[data-theme="film"] [data-block="current"] .playlist-song-title{-webkit-line-clamp:2}
+.playlist-output[data-theme="film"] .playlist-state{top:44px;right:28px}
+.playlist-output[data-theme="film"] .playlist-position{right:28px;bottom:40px;opacity:.25}
+.playlist-output[data-theme="film"] [data-block="list"]{padding:40px 24px}
+.playlist-output[data-theme="film"] .playlist-list-row{width:210px;border-radius:3px;background:#ffffff10;border-color:#ffffff26}
+.playlist-output[data-theme="film"] .playlist-list-row[data-current="true"]{background:color-mix(in srgb,var(--playlist-accent) 18%,#ffffff08)}
+
+/* Night glass: deep frosted glass, gradient title and a soft violet glow. */
+.playlist-output[data-theme="nightglass"] .playlist-block{border:1px solid #c7d2fe3d;background-image:linear-gradient(160deg,#818cf830,transparent 46%),radial-gradient(120% 80% at 100% 0,#c084fc24,transparent 60%);box-shadow:inset 0 1px 0 #ffffff1c,0 22px 50px #0007,0 0 46px #818cf826;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.playlist-output[data-theme="nightglass"] h2{letter-spacing:.24em;font-size:.3em;color:#c7d2fe}
+.playlist-output[data-theme="nightglass"] [data-block="current"] .playlist-content{position:static}
+.playlist-output[data-theme="nightglass"] .playlist-art{position:absolute;right:26px;top:26px;width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 3px #c7d2fe40,0 0 26px #818cf866}
+.playlist-output[data-theme="nightglass"] .playlist-art-monogram{font-size:46px}
+.playlist-output[data-theme="nightglass"] [data-block="current"] .playlist-song-title{padding-right:120px;background:linear-gradient(90deg,#fff,var(--playlist-accent));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-line-clamp:2}
+.playlist-output[data-theme="nightglass"] .playlist-state{top:auto;bottom:0}
+.playlist-output[data-theme="nightglass"] .playlist-position{display:none}
+.playlist-output[data-theme="nightglass"] .playlist-progress i{background:linear-gradient(90deg,#818cf8,#e879f9);box-shadow:0 0 12px #a5b4fc}
+.playlist-output[data-theme="nightglass"] .playlist-list-row{border:0;border-radius:10px;padding:.45em .5em}
+.playlist-output[data-theme="nightglass"] .playlist-list-row[data-current="true"]{background:#818cf826;box-shadow:inset 0 0 0 1px #a5b4fc55,0 0 18px #818cf833}
+
+/* Pastel: soft rounded cards, pill rows and a floating colour blob. */
+.playlist-output[data-theme="pastel"] .playlist-block{border:0;box-shadow:0 14px 34px color-mix(in srgb,var(--playlist-accent) 28%,transparent);background-image:linear-gradient(160deg,#ffffff90,transparent 60%)}
+.playlist-output[data-theme="pastel"] [data-block="current"]::before{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fbcfe8,var(--playlist-accent));opacity:.45}
+.playlist-output[data-theme="pastel"] h2{text-transform:none;letter-spacing:.04em;font-size:.36em}
+.playlist-output[data-theme="pastel"] [data-block="current"] .playlist-song-title{font-weight:700;letter-spacing:-.01em}
+.playlist-output[data-theme="pastel"] .playlist-progress{height:10px;border-radius:10px;background:#ffffff99}
+.playlist-output[data-theme="pastel"] .playlist-progress i{border-radius:10px}
+.playlist-output[data-theme="pastel"] .playlist-position{opacity:.25}
+.playlist-output[data-theme="pastel"] .playlist-list-row{border:0;border-radius:999px;padding:.42em .8em;margin-bottom:6px;background:#ffffff70}
+.playlist-output[data-theme="pastel"] .playlist-list-row[data-current="true"]{background:color-mix(in srgb,var(--playlist-accent) 30%,#fff)}
+.playlist-output[data-theme="pastel"] [data-block="next"]{background-image:linear-gradient(110deg,#ffffffa0,transparent)}
+
+/* Line: transparent panels drawn with thin white strokes. */
+.playlist-output[data-theme="line"] .playlist-block{background:transparent;border:2px solid currentColor;border-radius:0;box-shadow:none;text-shadow:0 2px 10px #000a}
+.playlist-output[data-theme="line"] h2{color:currentColor;display:inline-block;padding-bottom:.4em;border-bottom:2px solid currentColor;font-size:.28em;letter-spacing:.3em}
+.playlist-output[data-theme="line"] .playlist-song-title{font-weight:500}
+.playlist-output[data-theme="line"] .playlist-progress{height:2px;background:#ffffff40}
+.playlist-output[data-theme="line"] .playlist-progress i{background:currentColor}
+.playlist-output[data-theme="line"] .playlist-list-row{border-bottom:1px solid #ffffff55}
+.playlist-output[data-theme="line"] .playlist-list-row[data-current="true"]{color:currentColor;padding-left:1em}
+.playlist-output[data-theme="line"] .playlist-list-row[data-current="true"]::before{content:'';position:absolute;left:0;top:50%;width:.45em;height:2px;background:currentColor}
+.playlist-output[data-theme="line"] [data-block="next"]{border-style:dashed}
+.playlist-output[data-theme="line"] .playlist-status-label{background:transparent;border:1.5px solid currentColor}
+.playlist-output[data-theme="sticker"] .playlist-position{opacity:.2;font-weight:800}

@@ -22,6 +22,7 @@ export function createInitialFeatureState() {
     obsSettings: {
       classic: false,
       jizura: true,
+      motion: false,
       centerFree: false,
       shape: 'wide',
       centerTitle: '',
